@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { useAppContext } from '../../context/AppContext'
 import toast from 'react-hot-toast';
-import { data } from 'react-router-dom';
+import { GoogleLogin } from '@react-oauth/google';
 
 const Login = () => {
 
@@ -28,6 +28,29 @@ const Login = () => {
         }
     }
 
+    const handleGoogleSuccess = async (credentialResponse) => {
+        try {
+            const { data } = await axios.post('/api/admin/google-login', {
+                credential: credentialResponse.credential
+            });
+
+            if (data.success) {
+                setToken(data.token);
+                localStorage.setItem('token', data.token);
+                axios.defaults.headers.common['Authorization'] = data.token;
+                toast.success('Login successful!');
+            } else {
+                toast.error(data.message);
+            }
+        } catch (error) {
+            toast.error(error.message);
+        }
+    };
+
+    const handleGoogleError = () => {
+        toast.error('Google login failed');
+    };
+
   return (
     <div className='flex items-center justify-center h-screen'>
       <div className='w-full max-w-sm p-6 max-md:m-6 border border-primary/30 shadow-xl shadow-primary/15 rounded-lg'>
@@ -49,6 +72,24 @@ const Login = () => {
                 </div>
                 <button type="submit" className='w-full py-3 font-medium bg-primary text-white rounded cursor-pointer hover:bg-primary/90 transition-all'> Login </button>
             </form>
+            
+            <div className='mt-6 w-full'>
+                <div className='relative flex items-center justify-center my-4'>
+                    <div className='border-t border-gray-300 w-full'></div>
+                    <span className='bg-white px-4 text-gray-500 text-sm'>OR</span>
+                    <div className='border-t border-gray-300 w-full'></div>
+                </div>
+                <div className='flex justify-center'>
+                    <GoogleLogin
+                        onSuccess={handleGoogleSuccess}
+                        onError={handleGoogleError}
+                        theme="outline"
+                        size="large"
+                        text="signin_with"
+                        shape="rectangular"
+                    />
+                </div>
+            </div>
         </div>
       </div>
     </div>

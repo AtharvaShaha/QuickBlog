@@ -1,6 +1,9 @@
 import jwt from 'jsonwebtoken'
+import { OAuth2Client } from 'google-auth-library'
 import Blog from '../models/Blog.js';
 import Comment from '../models/Comment.js';
+
+const googleClient = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 
 export const adminLogin = async (req, res)=>{
     try {
@@ -14,6 +17,32 @@ export const adminLogin = async (req, res)=>{
         res.json({success: true, token})
     } catch (error) {
         res.json({success: false, message: error.message})
+    }
+}
+
+export const googleLogin = async (req, res) => {
+    try {
+        const { credential } = req.body;
+        
+        // Verify Google token
+        const ticket = await googleClient.verifyIdToken({
+            idToken: credential,
+            audience: process.env.GOOGLE_CLIENT_ID
+        });
+        
+        const payload = ticket.getPayload();
+        const email = payload.email;
+        
+        // Check if the Google account email matches admin email
+        if (email !== process.env.ADMIN_EMAIL) {
+            return res.json({ success: false, message: "Unauthorized. Only admin can login." });
+        }
+        
+        // Generate JWT token
+        const token = jwt.sign({ email }, process.env.JWT_SECRET);
+        res.json({ success: true, token, user: { email, name: payload.name, picture: payload.picture } });
+    } catch (error) {
+        res.json({ success: false, message: error.message });
     }
 }
 
