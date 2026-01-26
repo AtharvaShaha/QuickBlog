@@ -8,8 +8,6 @@ A modern full-stack blogging platform with AI-powered content generation, rich t
 ![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
 ![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
 
-🔗 **Live Demo:** [QuickBlog](https://quick-blog-server-three-eta.vercel.app)
-
 ---
 
 ## ✨ Features
