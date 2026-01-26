@@ -8,6 +8,7 @@ A modern full-stack blogging platform with AI-powered content generation, rich t
 ![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
 ![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
 
+
 ---
 
 ## ✨ Features
@@ -137,18 +138,9 @@ VITE_GOOGLE_CLIENT_ID=your_google_client_id.apps.googleusercontent.com
 | **Frontend** | React 19, Vite, Tailwind CSS, React Router, Axios, Quill Editor |
 | **Backend** | Node.js, Express 5, JWT, Multer |
 | **Database** | MongoDB, Mongoose |
-| **AI** | Google Gemini 2.0 Flash |
 | **Storage** | ImageKit CDN |
 | **Auth** | JWT, Google OAuth 2.0 |
 
 ---
 
-## 👤 Author
-
-**AtharvaShaha**
-
-[![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/AtharvaShaha)
-
----
-
-⭐ **Star this repo if you find it helpful!**
+Made with ❤️ by Atharva | © 2025 All Rights Reserved
