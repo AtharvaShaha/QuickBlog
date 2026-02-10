@@ -14,8 +14,8 @@ A modern full-stack blogging platform with AI-powered content generation, rich t
 ## ✨ Features
 
 - 📝 **Create, Read, Update & Delete** blog posts with rich text editor
-- 🤖 **AI-Powered Content** generation using Google Gemini 2.0
-- 🔐 **Secure Authentication** with JWT & Google OAuth
+- 🤖 **AI-Powered Content** generation using Google Gemini 2.0 Flash
+- 🔐 **Secure Authentication** with JWT Tokens
 - 🖼️ **Image Uploads** via ImageKit CDN
 - 💬 **Comment System** with admin approval workflow
 - 📊 **Admin Dashboard** with analytics and blog management
