@@ -1,16 +1,44 @@
+
 import { GoogleGenAI } from "@google/genai";
 
 const ai = new GoogleGenAI({
-  apiKey: process.env.GEMINI_API_KEY
+    apiKey: process.env.GEMINI_API_KEY
 });
 
-async function main(prompt) {
-  const response = await ai.models.generateContent({
-    model: "gemini-3.8-flash",
-    contents: prompt,
-  });
+const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
-  return response.text;
+async function main(prompt) {
+    const maxAttempts = 3;
+
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+        try {
+            const response = await ai.models.generateContent({
+                model: "gemini-3.8-flash",
+                contents: prompt,
+            });
+
+            return response.text;
+
+        } catch (error) {
+            const message = `${error.message} ${error.cause || ""}`;
+
+            const isTemporaryError =
+                message.includes("503") ||
+                message.includes("UNAVAILABLE");
+
+            if (!isTemporaryError || attempt === maxAttempts) {
+                throw error;
+            }
+
+            const delay = attempt * 2000;
+
+            console.log(
+                `Gemini temporarily unavailable. Retry ${attempt + 1}/${maxAttempts} in ${delay}ms`
+            );
+
+            await sleep(delay);
+        }
+    }
 }
 
 export default main;
